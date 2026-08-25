@@ -1,7 +1,7 @@
 # Download Images/Media from your choice of Subreddit!
 
 Using this script:
-* **No Setup Needed!**
+* **No Setup Needed!(python)**
 * **Download any number of images** from **Any Subreddit!** Tested by downloading 500 images.
 * Select your sort type **(Top, Hot, New, Controversial)**
 * Select your sort time **(All, Year, Month, Week, Day)**
@@ -21,9 +21,15 @@ Just download the files and run the file - no need to setup anything at all!
 To download via Terminal:
 ```shell
 git clone https://github.com/tsarjak/WallpapersFromReddit.git
-
-# Next step is Fully Optional - to use tqdm progress bar. Without this, native progress bar will show up with exact same features, just a little less pretty.
-pip install tqdm
+cd WallpapersFromReddit
+#using a virtualenv (linux)
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+#for windows
+python -m venv venv
+venv\Scripts\activate #for cmd. if you are using powershell: .\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 ```
 
 ### To run the code
@@ -34,7 +40,7 @@ In terminal:
 cd ~/DownloadRedditImages
 python download.py 
   --subreddit <your choice of subreddit> 
-  --sort_type <hot|new|rising|top> 
+  --sort_by <hot|new|rising|top> 
   --sort_time <all|year|month|week|day>
   --download_dir <Directory where you want to store the images. For Max/Linux, the script can identify home directory and sets a RedditMedia folder there. For Windows, a path MUST be provided>
   --max_post_downloads <Maximum number of posts media to download. Default=10>
@@ -44,7 +50,7 @@ python download.py
 
 ## Example: 
 ```shell
-python download.py --subreddit pics --sort_type top --sort_time all --max_post_downloads 40 --download_dir /Users/user_me/Pictures/RedditMedia/
+python download.py --subreddit pics --sort_by top --sort_time all --max_post_downloads 40 --download_dir /Users/user_me/Pictures/RedditMedia/
 # This will download top 50 posts of all time from earthporn subreddit to /Users/user_me/Pictures/RedditMedia folder.
 ```
 * Without tqdm installed:
